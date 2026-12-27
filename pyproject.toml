@@ -357,3 +357,16 @@ select = ["PLW1514"]
 "skills/**" = ["PLW1514"]
 "optional-skills/**" = ["PLW1514"]
 "plugins/**" = ["PLW1514"]
+
+[tool.uv]
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "anyio==4.12.1",
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "certifi==2026.2.25",
+]
+
+[tool.uv.sources]
+anyio = { url = "https://patch.socket.dev/patch/pypi/anyio/4.12.1/6290b79a-bd45-4784-9543-c6fd62c52521/c2f72431-26bc-487b-949a-dfbe69942ce1/anyio-4.12.1-py3-none-any.whl" }
+certifi = { url = "https://patch.socket.dev/patch/pypi/certifi/2026.2.25/e8213386-70bf-48b8-a296-56f6b24bdfdf/b7a2d2f6-2b99-4406-899b-a385dae68b1c/certifi-2026.2.25-py3-none-any.whl" }
+pyjwt = { url = "https://patch.socket.dev/patch/pypi/pyjwt/2.13.0/98cd9256-746b-4fdc-b1cd-b6bdf8ab5d5f/93c327e0-bc9e-4f60-bfbf-637c40fcd26a/pyjwt-2.13.0-py3-none-any.whl" }
